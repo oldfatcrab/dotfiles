@@ -110,10 +110,11 @@ sketchybar --add item front_app left \
 # Omarchy's center anchor maps to SketchyBar's center section. Native launchers
 # deliberately replace Quickshell's Linux-only panels and backends.
 status_icon=(icon.color=0xff{{ $surface0 }} icon.background.drawing=on icon.background.color=0xff{{ $subtext1 }} icon.padding_right=7 icon.background.height=22 icon.background.y_offset=-1 icon.background.corner_radius=5 icon.background.padding_left=2 icon.background.padding_right=2)
-clock=(update_freq=30 icon=􀧞 script="$PLUGIN_DIR/clock.sh" click_script="open -a Calendar" "${status_icon[@]}")
-keyboard=(update_freq=5 icon=􀺑 script="$PLUGIN_DIR/keyboard_layout.sh" click_script="open 'x-apple.systempreferences:com.apple.Keyboard-Settings.extension'" "${status_icon[@]}")
-weather=(update_freq=900 icon=􀇕 label="N/A" script="$PLUGIN_DIR/weather.sh" click_script="open -a Weather" "${status_icon[@]}")
-updates=(update_freq=3600 icon=􀄩 script="$PLUGIN_DIR/brew_updates.sh" "${status_icon[@]}")
+center_spacing=(padding_left=3 padding_right=3)
+clock=("${center_spacing[@]}" update_freq=30 icon=􀧞 script="$PLUGIN_DIR/clock.sh" click_script="open -a Calendar" "${status_icon[@]}")
+keyboard=("${center_spacing[@]}" update_freq=5 icon=􀺑 script="$PLUGIN_DIR/keyboard_layout.sh" click_script="open 'x-apple.systempreferences:com.apple.Keyboard-Settings.extension'" "${status_icon[@]}")
+weather=("${center_spacing[@]}" update_freq=900 icon=􀇕 label="N/A" script="$PLUGIN_DIR/weather.sh" click_script="open -a Weather" "${status_icon[@]}")
+updates=("${center_spacing[@]}" update_freq=3600 icon=􀄩 script="$PLUGIN_DIR/brew_updates.sh" "${status_icon[@]}")
 
 sketchybar \
 	--add item keyboard center --set keyboard "${keyboard[@]}" \
